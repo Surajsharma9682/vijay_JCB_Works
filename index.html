@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VIJAY JCB Workshop – JCB, Welding & Heavy Vehicle Repairs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black:   #0e0e0e;
+      --steel:   #1c2330;
+      --iron:    #2e3a4a;
+      --amber:   #f59e0b;
+      --amber-d: #d97706;
+      --spark:   #ff6b1a;
+      --white:   #f5f5f0;
+      --muted:   #9ca3af;
+      --card-bg: #161e2a;
+      --font-display: 'Barlow Condensed', sans-serif;
+      --font-body:    'Inter', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ───────────────────────────────── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(14,14,14,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(245,158,11,0.15);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.5rem; font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--amber);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--white); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none;
+      font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-cta {
+      background: var(--amber); color: var(--black);
+      padding: 0.5rem 1.25rem; border-radius: 4px;
+      font-weight: 700; font-size: 0.85rem;
+      text-decoration: none; letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+    .nav-cta:hover { background: var(--amber-d); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 24px; height: 2px; background: var(--white); display: block; transition: 0.3s; }
+
+    /* ── HERO ──────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 7rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 70% 40%, rgba(245,158,11,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 20% 70%, rgba(255,107,26,0.06) 0%, transparent 60%),
+        linear-gradient(160deg, #0e0e0e 0%, #1c2330 100%);
+    }
+    /* spark lines */
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(45deg, transparent 48%, rgba(245,158,11,0.04) 49%, rgba(245,158,11,0.04) 51%, transparent 52%),
+        linear-gradient(-45deg, transparent 48%, rgba(255,107,26,0.03) 49%, rgba(255,107,26,0.03) 51%, transparent 52%);
+      background-size: 60px 60px;
+    }
+    .hero-inner { position: relative; max-width: 900px; }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--amber);
+      margin-bottom: 1.25rem;
+    }
+    .hero-eyebrow::before {
+      content: ''; width: 32px; height: 2px; background: var(--amber);
+    }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 800; line-height: 0.95;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+    h1 em { font-style: normal; color: var(--amber); }
+    .hero-sub {
+      max-width: 520px;
+      color: var(--muted); font-size: 1.05rem; line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--amber); color: var(--black);
+      padding: 0.85rem 2rem; border-radius: 4px;
+      font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em;
+      text-decoration: none; transition: background 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--amber-d); transform: translateY(-2px); }
+    .btn-outline {
+      border: 1.5px solid rgba(245,158,11,0.4); color: var(--amber);
+      padding: 0.85rem 2rem; border-radius: 4px;
+      font-weight: 600; font-size: 0.95rem;
+      text-decoration: none; transition: border-color 0.2s, transform 0.15s;
+      display: inline-block;
+    }
+    .btn-outline:hover { border-color: var(--amber); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 3rem; margin-top: 4rem;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      padding-top: 2rem; flex-wrap: wrap;
+    }
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem; font-weight: 800; color: var(--amber);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-top: 0.25rem; }
+
+    /* ── SECTION BASE ──────────────────────── */
+    section { padding: 5rem 2rem; }
+    .section-inner { max-width: 1100px; margin: 0 auto; }
+    .section-eyebrow {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--amber); margin-bottom: 0.75rem;
+    }
+    h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 800; text-transform: uppercase; line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .section-lead { color: var(--muted); max-width: 540px; margin-bottom: 3rem; }
+
+    /* ── DIVIDER ───────────────────────────── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(245,158,11,0.3), transparent);
+      margin: 0 2rem;
+    }
+
+    /* ── SERVICES ─────────────────────────── */
+    #services { background: var(--steel); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5px;
+      background: rgba(245,158,11,0.1);
+      border: 1.5px solid rgba(245,158,11,0.1);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .service-card {
+      background: var(--card-bg);
+      padding: 2rem;
+      transition: background 0.2s;
+    }
+    .service-card:hover { background: var(--iron); }
+    .service-icon {
+      width: 44px; height: 44px;
+      background: rgba(245,158,11,0.12);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.1rem;
+    }
+    .service-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 0.6rem;
+    }
+    .service-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
+    .service-tag {
+      display: inline-block; margin-top: 1rem;
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--amber);
+      background: rgba(245,158,11,0.1);
+      padding: 0.25rem 0.6rem; border-radius: 3px;
+    }
+
+    /* ── WHY US ────────────────────────────── */
+    #why {
+      background: linear-gradient(135deg, #0e0e0e 0%, #1a2030 100%);
+    }
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+      align-items: center;
+    }
+    .why-list { list-style: none; display: flex; flex-direction: column; gap: 1.5rem; }
+    .why-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .why-check {
+      width: 32px; height: 32px; flex-shrink: 0;
+      background: var(--amber); color: var(--black);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem; font-weight: 700; margin-top: 2px;
+    }
+    .why-item h4 {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; margin-bottom: 0.25rem;
+    }
+    .why-item p { color: var(--muted); font-size: 0.9rem; }
+
+    .why-visual {
+      background: var(--card-bg);
+      border: 1px solid rgba(245,158,11,0.15);
+      border-radius: 10px;
+      padding: 2.5rem;
+      display: flex; flex-direction: column; gap: 1.5rem;
+    }
+    .why-visual-title {
+      font-family: var(--font-display);
+      font-size: 1rem; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--muted); margin-bottom: 0.5rem;
+    }
+    .progress-row { display: flex; flex-direction: column; gap: 0.4rem; }
+    .progress-label {
+      display: flex; justify-content: space-between;
+      font-size: 0.82rem; color: var(--white); font-weight: 500;
+    }
+    .progress-bar {
+      height: 6px; background: rgba(255,255,255,0.08); border-radius: 3px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--amber), var(--spark));
+      border-radius: 3px;
+      animation: fillBar 1.5s ease forwards;
+      transform-origin: left;
+    }
+    @keyframes fillBar { from { width: 0 } }
+
+    /* ── EQUIPMENT ─────────────────────────── */
+    #equipment { background: var(--steel); }
+    .equip-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem;
+    }
+    .equip-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 8px; padding: 1.5rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.15s;
+    }
+    .equip-card:hover { border-color: rgba(245,158,11,0.4); transform: translateY(-3px); }
+    .equip-card .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+    .equip-card h4 {
+      font-family: var(--font-display);
+      font-size: 1rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.04em; color: var(--white);
+    }
+
+    /* ── PROCESS ───────────────────────────── */
+    #process { background: var(--black); }
+    .process-steps {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 0; position: relative;
+    }
+    .process-step {
+      padding: 2rem 1.5rem;
+      border-left: 1px solid rgba(245,158,11,0.15);
+      position: relative;
+    }
+    .process-step:first-child { border-left: none; }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 4rem; font-weight: 800;
+      color: rgba(245,158,11,0.12);
+      line-height: 1; margin-bottom: 0.5rem;
+    }
+    .process-step h3 {
+      font-family: var(--font-display);
+      font-size: 1.1rem; font-weight: 700; text-transform: uppercase;
+      color: var(--amber); margin-bottom: 0.5rem;
+    }
+    .process-step p { color: var(--muted); font-size: 0.88rem; line-height: 1.65; }
+
+    /* ── TESTIMONIALS ──────────────────────── */
+    #testimonials { background: var(--steel); }
+    .testi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
+    .testi-card {
+      background: var(--card-bg); border-radius: 8px; padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .stars { color: var(--amber); font-size: 0.9rem; margin-bottom: 1rem; letter-spacing: 2px; }
+    .testi-text { color: var(--muted); font-size: 0.92rem; line-height: 1.7; margin-bottom: 1.5rem; font-style: italic; }
+    .testi-author { font-weight: 600; font-size: 0.88rem; color: var(--white); }
+    .testi-role { font-size: 0.78rem; color: var(--muted); }
+
+    /* ── CONTACT ───────────────────────────── */
+    #contact { background: var(--black); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+    .contact-icon {
+      width: 44px; height: 44px; flex-shrink: 0;
+      background: rgba(245,158,11,0.12); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem;
+    }
+    .contact-item h4 {
+      font-family: var(--font-display);
+      font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em;
+      color: var(--muted); margin-bottom: 0.25rem;
+    }
+    .contact-item p { color: var(--white); font-size: 0.95rem; }
+    .contact-item a { color: var(--white); text-decoration: none; }
+    .contact-item a:hover { color: var(--amber); }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group label { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      background: var(--card-bg); border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 5px; padding: 0.75rem 1rem;
+      color: var(--white); font-family: var(--font-body); font-size: 0.92rem;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--amber); }
+    .form-group select option { background: var(--card-bg); }
+    .form-group textarea { resize: vertical; min-height: 120px; }
+    .form-submit {
+      background: var(--amber); color: var(--black);
+      padding: 0.9rem 2rem; border: none; border-radius: 5px;
+      font-weight: 700; font-size: 1rem; cursor: pointer;
+      transition: background 0.2s; align-self: flex-start;
+    }
+    .form-submit:hover { background: var(--amber-d); }
+
+    /* whatsapp floating */
+    .whatsapp-float {
+      position: fixed; bottom: 2rem; right: 2rem; z-index: 200;
+      background: #25D366; color: #fff;
+      width: 58px; height: 58px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .whatsapp-float:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(37,211,102,0.5); }
+    .whatsapp-label {
+      position: absolute; right: 70px;
+      background: var(--white); color: var(--black);
+      font-size: 0.78rem; font-weight: 600;
+      padding: 0.35rem 0.75rem; border-radius: 20px;
+      white-space: nowrap;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.2s;
+    }
+    .whatsapp-float:hover .whatsapp-label { opacity: 1; }
+
+    /* ── FOOTER ────────────────────────────── */
+    footer {
+      background: var(--steel);
+      border-top: 1px solid rgba(245,158,11,0.15);
+      padding: 3rem 2rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 3rem;
+    }
+    .footer-brand p { color: var(--muted); font-size: 0.88rem; margin-top: 0.75rem; max-width: 300px; line-height: 1.6; }
+    .footer-col h5 {
+      font-family: var(--font-display); font-size: 0.85rem;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--amber); margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a { color: var(--muted); text-decoration: none; font-size: 0.88rem; transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--white); }
+    .footer-bottom {
+      max-width: 1100px; margin: 2rem auto 0;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.78rem; color: var(--muted); flex-wrap: wrap; gap: 0.5rem;
+    }
+
+    /* ── MOBILE ────────────────────────────── */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.25rem; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open {
+        display: flex; flex-direction: column;
+        position: fixed; top: 60px; left: 0; right: 0;
+        background: var(--steel); padding: 1.5rem;
+        gap: 1.25rem; border-bottom: 1px solid rgba(245,158,11,0.15);
+      }
+      .nav-cta { display: none; }
+      h1 { font-size: 3rem; }
+      .hero-stats { gap: 1.5rem; }
+      .why-grid { grid-template-columns: 1fr; }
+      .why-visual { display: none; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      section { padding: 3.5rem 1.25rem; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Heavy<span>Fix</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#equipment">Equipment</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="https://wa.me/919682120917" class="nav-cta" target="_blank">📞 Call / WhatsApp</a>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-inner">
+    <p class="hero-eyebrow">VIJAY JCB Workshop</p>
+    <h1>Weld It.<br /><em>Fix It.</em><br />Run It.</h1>
+    <p class="hero-sub">
+      Expert welding, JCB repair, and heavy vehicle servicing. From pin bushing and hard facing to dumper sheet welding and boom fitting — we keep your machines working.
+    </p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Get a Free Quote</a>
+      <a href="#services" class="btn-outline">View All Services</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Machines Repaired</div>
+      </div>
+      <div>
+        <div class="stat-num">10+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-num">24hr</div>
+        <div class="stat-label">Turnaround Available</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Quality Guarantee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <p class="section-eyebrow">What We Do</p>
+    <h2>Our Services</h2>
+    <p class="section-lead">From heavy excavators to tippers and trucks — we handle every weld, fitting, and repair your machine needs.</p>
+
+    <div class="services-grid">
+
+      <div class="service-card">
+        <div class="service-icon">⚙️</div>
+        <h3>Pin Bushing</h3>
+        <p>Precision pin and bushing replacement for excavators and JCBs. Restores smooth operation and extends machine life significantly.</p>
+        <span class="service-tag">JCB / Excavator</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔥</div>
+        <h3>Hard Facing</h3>
+        <p>Overlay welding on wear-prone surfaces — buckets, blades, and cutting edges — to multiply component life in abrasive conditions.</p>
+        <span class="service-tag">Wear Protection</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🪣</div>
+        <h3>Bucket Welding</h3>
+        <p>Full bucket repair: crack repairs, side cutter replacement, base plate rebuilding, and reinforcement welding for all sizes.</p>
+        <span class="service-tag">JCB / Excavator</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🦾</div>
+        <h3>Boom Fitting</h3>
+        <p>Boom and arm crack repairs, structural welding, and complete boom fitting for JCB backhoe loaders and excavators.</p>
+        <span class="service-tag">Structural</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🚛</div>
+        <h3>Dumper Sheet Welding</h3>
+        <p>Tipper and dumper body sheet welding, floor plate replacement, tailgate repairs, and full body fabrication.</p>
+        <span class="service-tag">Dumper / Tipper</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔩</div>
+        <h3>Chassis & Frame Repair</h3>
+        <p>Heavy vehicle chassis crack welding, spring hanger bracket repair, and cross-member fabrication for trucks and dumpers.</p>
+        <span class="service-tag">Heavy Vehicle</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🏗️</div>
+        <h3>Undercarriage Repair</h3>
+        <p>Track frame welding, roller frame repair, and undercarriage structural work for excavators and crawler machines.</p>
+        <span class="service-tag">Excavator</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🛠️</div>
+        <h3>Custom Fabrication</h3>
+        <p>Custom steel brackets, guards, steps, platforms, and machine attachments fabricated to your exact specifications.</p>
+        <span class="service-tag">Fabrication</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🚜</div>
+        <h3>General JCB Repair</h3>
+        <p>Full-service JCB and heavy equipment repair including structural, mechanical fitting, and all welding work.</p>
+        <span class="service-tag">All Machines</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📍</div>
+        <h3>On-Site / Mobile Welding</h3>
+        <p>We come to your worksite. Ideal for construction projects, mining sites, and quarries where moving equipment isn't practical.</p>
+        <span class="service-tag">Mobile Service</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🔧</div>
+        <h3>Tooth Adapter Welding</h3>
+        <p>Bucket tooth adapter replacement and welding. Quick turnaround to keep your excavator productive on site.</p>
+        <span class="service-tag">Wear Parts</span>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📋</div>
+        <h3>Annual Maintenance (AMC)</h3>
+        <p>Scheduled maintenance contracts for construction companies and fleet owners. Fixed cost, priority service, zero downtime surprises.</p>
+        <span class="service-tag">Contract</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-inner">
+    <div class="why-grid">
+      <div>
+        <p class="section-eyebrow">Why Choose Us</p>
+        <h2>Built on the Shop Floor</h2>
+        <p class="section-lead">Not a middleman — we do the work ourselves, with real experience on real machines.</p>
+        <ul class="why-list">
+          <li class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <h4>Experienced Welders</h4>
+              <p>Our welders have  hands-on 18 years working specifically on JCBs, excavators, and heavy commercial vehicles.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <h4>Fast Turnaround</h4>
+              <p>We know downtime costs money. Most repairs are completed same-day or within 24 hours.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <h4>Right Equipment</h4>
+              <p>Proper welding machines, cutting tools, and lifting gear — so the job is done properly, not patched up.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-check">✓</div>
+            <div>
+              <h4>Honest Pricing</h4>
+              <p>Free inspection and quote before any work begins. No hidden charges, no surprises.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="why-visual">
+        <p class="why-visual-title">Our Expertise Level</p>
+        <div class="progress-row">
+          <div class="progress-label"><span>JCB & Excavator Repair</span><span>98%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:98%"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>Hard Facing & Wear Parts</span><span>95%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:95%"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>Structural Welding</span><span>96%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:96%"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>Dumper / Tipper Bodywork</span><span>93%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:93%"></div></div>
+        </div>
+        <div class="progress-row">
+          <div class="progress-label"><span>Custom Fabrication</span><span>90%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:90%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EQUIPMENT -->
+<section id="equipment">
+  <div class="section-inner">
+    <p class="section-eyebrow">Shop Capabilities</p>
+    <h2>Our Equipment</h2>
+    <p class="section-lead">We invest in proper tools so every repair is done right the first time.</p>
+    <div class="equip-grid">
+      <div class="equip-card"><div class="icon">⚡</div><h4>MIG / MAG Welding</h4></div>
+      <div class="equip-card"><div class="icon">🔵</div><h4>ARC Welding</h4></div>
+      <div class="equip-card"><div class="icon">🌀</div><h4>TIG Welding</h4></div>
+      <div class="equip-card"><div class="icon">✂️</div><h4>Plasma Cutting</h4></div>
+      <div class="equip-card"><div class="icon">🏋️</div><h4>Heavy Lifting Gear</h4></div>
+      <div class="equip-card"><div class="icon">🔩</div><h4>Press & Boring Tools</h4></div>
+      <div class="equip-card"><div class="icon">🔍</div><h4>Crack Detection</h4></div>
+      <div class="equip-card"><div class="icon">🚗</div><h4>Mobile Welding Unit</h4></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-inner">
+    <p class="section-eyebrow">How It Works</p>
+    <h2>Simple Process,<br />Zero Hassle</h2>
+    <p class="section-lead">Getting your machine repaired should be easy. Here's how we work.</p>
+    <div class="process-steps">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <h3>Call or WhatsApp</h3>
+        <p>Tell us what machine you have and what the issue is. We'll give you an initial estimate right away.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <h3>Inspection & Quote</h3>
+        <p>Bring the machine in or we come to your site. We inspect it fully and give you a written quote — free of charge.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <h3>Repair Work</h3>
+        <p>Our team gets to work. We keep you updated on progress and flag anything unexpected before proceeding.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <h3>Quality Check</h3>
+        <p>Every repair is tested and checked before handover. We only release a machine when we're fully satisfied.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <p class="section-eyebrow">Customer Reviews</p>
+    <h2>What Our Clients Say</h2>
+    <p class="section-lead">Real feedback from contractors and fleet owners who trust us with their machines.</p>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Got our JCB boom repaired here after a crack appeared on site. Fast work, solid weld, and the machine has been running perfectly for months. Highly recommend."</p>
+        <div class="testi-author">Ramesh K.</div>
+        <div class="testi-role">Construction Contractor</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"They did pin bushing and bucket hard facing on two of our excavators. Turnaround was quick, pricing was fair, and the quality is excellent. Our go-to workshop now."</p>
+        <div class="testi-author">Suresh Patel</div>
+        <div class="testi-role">Mining Fleet Owner</div>
+      </div>
+      <div class="testi-card">
+        <div class="stars">★★★★★</div>
+        <p class="testi-text">"Our dumper's body had multiple cracks. They welded everything, replaced the floor plate, and even reinforced the sides. Better than new. Great team."</p>
+        <div class="testi-author">Arvind Singh</div>
+        <div class="testi-role">Transport Owner</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-eyebrow">Get in Touch</p>
+    <h2>Request a Free Quote</h2>
+    <p class="section-lead">Tell us about your machine and we'll get back to you quickly with a fair estimate.</p>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <h4>Workshop Address</h4>
+            <p>Transport Nagar ,NARWAL Yard No. 5 Shop No.2 ,<br />jammu, Jammu And Kashmir – 180006</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <h4>Phone / WhatsApp</h4>
+            <p><a href="tel:+91682120917">+919682120917</a></p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <h4>Working Hours</h4>
+            <p>Monday – Saturday: 9am – 7pm<br />Sunday: By Appointment</p>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🚚</div>
+          <div>
+            <h4>Mobile Service</h4>
+            <p>We travel to your site.<br />Call to arrange on-site welding.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" placeholder=" " />
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder=" " />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Machine / Vehicle Type</label>
+          <select>
+            <option value="">Select machine type</option>
+            <option>JCB Backhoe Loader</option>
+            <option>Excavator</option>
+            <option>Dumper / Tipper</option>
+            <option>Heavy Truck</option>
+            <option>Other Heavy Vehicle</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Service Required</label>
+          <select>
+            <option value="">Select service</option>
+            <option>Pin Bushing</option>
+            <option>Hard Facing</option>
+            <option>Bucket Welding</option>
+            <option>Boom Fitting / Repair</option>
+            <option>Dumper Sheet Welding</option>
+            <option>Chassis Repair</option>
+            <option>Custom Fabrication</option>
+            <option>On-Site / Mobile Welding</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Describe the Issue</label>
+          <textarea placeholder="Tell us what's wrong or what work you need done..."></textarea>
+        </div>
+        <button class="form-submit" onclick="handleSubmit()">Send Request →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo" style="font-size:1.75rem">Heavy<span>Fix</span></a>
+      <p>Professional welding, JCB repair, and heavy vehicle servicing. Trusted by contractors, miners, and fleet owners.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Pin Bushing</a></li>
+        <li><a href="#services">Hard Facing</a></li>
+        <li><a href="#services">Bucket Welding</a></li>
+        <li><a href="#services">Boom Fitting</a></li>
+        <li><a href="#services">Dumper Repair</a></li>
+        <li><a href="#services">Custom Fabrication</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+        <li><a href="https://wa.me/919682120917" target="_blank">WhatsApp Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 HeavyFix Workshop. All rights reserved.</span>
+    <span>Built for heavy work.</span>
+  </div>
+</footer>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/919682120917" class="whatsapp-float" target="_blank" title="Chat on WhatsApp">
+  <span class="whatsapp-label">Chat on WhatsApp</span>
+  💬
+</a>
+
+<script>
+  function toggleNav() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function handleSubmit() {
+    alert('Thank you! We will contact you shortly with a quote.');
+  }
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#' + current ? 'var(--amber)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
